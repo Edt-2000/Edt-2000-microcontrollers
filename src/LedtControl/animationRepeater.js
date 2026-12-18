@@ -17,12 +17,8 @@ class AnimationRepeater extends AnimationElementBase {
                 e.preventDefault();
                 this.onKeyDown();
             }
-        });
-
-        window.addEventListener("keyup", (e) => {
-            if (keys.includes(e.code)) {
-                e.preventDefault();
-                this.onKeyUp();
+            if (e.code === "Escape") {
+                this.stop();
             }
         });
 
@@ -131,13 +127,18 @@ class AnimationRepeater extends AnimationElementBase {
     }
 
     onKeyDown() {
-        if (this.animationInterval == null) {
-            this.sendMessage(true);
-            this.animationInterval = window.setInterval(() => this.sendMessage(), 0);
+        if (this.animationInterval) {
+            this.stop();
+        }
+        else {
+            if (this.animationInterval == null) {
+                this.sendMessage(true);
+                this.animationInterval = window.setInterval(() => this.sendMessage(), 0);
+            }
         }
     }
 
-    onKeyUp() {
+    stop() {
         window.clearInterval(this.animationInterval);
         this.animationInterval = null;
 

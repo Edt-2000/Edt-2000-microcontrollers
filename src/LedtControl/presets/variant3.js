@@ -1,26 +1,12 @@
-Songs.binnen = {
-    name: "binnen",
-    description: "` tijdens tellen | repeater 4 = constant | repeater 5 = stress | repeater 6 + 7 = chases | Strobeled aan | Powerbar aan",
+Songs.variant3 = {
+    name: "variant 3",
+    description: "",
     channels: [
         Object.assign(new ConfiguratorPreset(), {
             channel: 3,
             config: "random-3"
         }),
         
-        Object.assign(new InvokerPreset(), {
-            channel: 0,
-            animation: Constants.AnimationTypes.allPartialSinglePulse,
-            modifier: 250,
-            colors: [Colors.Yellow],
-            fade: Constants.FadeTypes.oneByOne
-        }),
-        Object.assign(new InvokerPreset(), {
-            channel: 1,
-            animation: Constants.AnimationTypes.allPartialSinglePulse,
-            modifier: 250,
-            colors: [Colors.Yellow],
-            fade: Constants.FadeTypes.sparkle
-        }),
         Object.assign(new InvokerPreset(), {
             channel: 2,
             animation: Constants.AnimationTypes.strobo,
@@ -47,7 +33,7 @@ Songs.binnen = {
             channel: 6,
             animation: Constants.AnimationTypes.allDoubleChaseDown,
             modifier: 125,
-            repeat: 125,
+            repeat: 60,
             colors: [Colors.Yellow],
             fade: Constants.FadeTypes.sparkle
         }),
@@ -55,27 +41,9 @@ Songs.binnen = {
             channel: 7,
             animation: Constants.AnimationTypes.allDoubleChaseUp,
             modifier: 125,
-            repeat: 125,
+            repeat: 60,
             colors: [Colors.Yellow],
             fade: Constants.FadeTypes.sparkle
-        }),
-
-        // powerbar effects
-        Object.assign(new SenderPreset(), {
-            channel: 1,
-            index: 0,
-            animation: "noise",
-            title: "BINNEN",
-            colors: [Colors.Yellow, Colors.Yellow, Colors.White],
-            speed: 30
-        }),
-        Object.assign(new SenderPreset(), {
-            channel: 1,
-            index: 4,
-            animation: "strobo",
-            title: "FLASH",
-            colors: [Colors.White],
-            speed: 1
         })
     ]
 };

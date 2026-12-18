@@ -319,7 +319,7 @@ class Constants {
         allSingleSteppedChaseDown: new SingleSteppedChaseAnimation(true, 0),
         allSingleSteppedChaseUp: new SingleSteppedChaseAnimation(true, 128),
         oneSingleSteppedChaseDown: new SingleSteppedChaseAnimation(false, 0),
-        oneSIngleSteppedChaseUp: new SingleSteppedChaseAnimation(false, 128),
+        oneSingleSteppedChaseUp: new SingleSteppedChaseAnimation(false, 128),
         strobo: new StroboAnimation(),
         fire: new FireAnimation(),
         noise: new NoiseAnimation(),

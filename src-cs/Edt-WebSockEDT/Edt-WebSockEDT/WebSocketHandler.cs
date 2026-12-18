@@ -77,7 +77,7 @@ public class WebSocketHandler
         await registerTasks;
 
         // clean up all tasks that have ran
-        _sendingTasks.RemoveAll(task => task.IsCompleted);
+        _sendingTasks.RemoveAll(task => task == null || task.IsCompleted);
     }
 
     public void Send(string type, string data)
